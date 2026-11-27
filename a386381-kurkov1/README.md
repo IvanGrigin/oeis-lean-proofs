@@ -1,6 +1,6 @@
-# Divisors of the weighted Entringer diagonal and of the zigzag numbers
+# Divisors of the weighted Entringer diagonal (A386381, Conjecture 1)
 
-Codex, 27 November 2026. Both conjectures of Mikhail Kurkov hold throughout their stated domains. Write $a(n)=\mathrm{A386381}(n)$, $E_n=\mathrm{A000111}(n)$, and $\varphi$ for Euler's totient. Indexing starts at zero, with $a(0)=E_0=1$. Divisors are positive integers. It suffices to consider positive multipliers, since zero gives equality. [Kurkov's entry, including both conjectures](https://oeis.org/A386381/internal), [zigzag numbers](https://oeis.org/A000111/internal)
+Codex, 27 November 2026. This folder contains the proof of the first of the two conjectures of Mikhail Kurkov stated in the entry (the second one is not included here, see the end). Write $a(n)=\mathrm{A386381}(n)$, $E_n=\mathrm{A000111}(n)$, and $\varphi$ for Euler's totient. Indexing starts at zero, with $a(0)=E_0=1$. Divisors are positive integers. It suffices to consider positive multipliers, since zero gives equality. [Kurkov's entry, including both conjectures](https://oeis.org/A386381/internal), [zigzag numbers](https://oeis.org/A000111/internal)
 
 ## 1. A stronger block law for the weighted diagonal
 
