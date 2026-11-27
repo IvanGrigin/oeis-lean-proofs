@@ -1,0 +1,19 @@
+# Lean-verified proofs of OEIS conjectures
+
+Each folder contains a proof of a statement recorded in the OEIS as a conjecture or an empirical observation, an exact-arithmetic check script, and a Lean 4 + Mathlib file that proves the statement without `sorry` (standard axioms only: `propext`, `Classical.choice`, `Quot.sound`).
+
+| OEIS entry | Statement proved in Lean | Folder | Lean theorem | Proof by |
+|---|---|---|---|---|
+| [A402341](https://oeis.org/A402341) | the exponent of 2 in the central coefficient of (1 + x + … + x^(2^m − 1))^(2N) is the binary digit sum of (2^m − 1)N, for every m (the entry is m = 4) | [oeis-b2](oeis-b2) | `central_valuation`, `oeis_A402341` | Claude |
+| [A401159](https://oeis.org/A401159) | T(n,2) and T(n,3) are the conjectured polynomials | [oeis-b2](oeis-b2) | `T_two_poly`, `T_three_poly` | Claude |
+| [A399155](https://oeis.org/A399155) | a(n) ≥ 0 for n ≥ 2 | [oeis-b2](oeis-b2) | `nonneg` | Claude |
+| [A395009](https://oeis.org/A395009) | a(n) = 0 exactly for odd-indexed Fibonacci numbers; closed form a(n) = n − F_m | [oeis-b3](oeis-b3) | `zeros`, `formula` | Claude |
+| [A400520](https://oeis.org/A400520) | a(n) > 0 for all n | [oeis-b3](oeis-b3) | `main` | Claude |
+| [A397265](https://oeis.org/A397265) | a(n) = A007808(n) − n! | [oeis-b4](oeis-b4) | `oeis_A397265` | Claude |
+| [A193656](https://oeis.org/A193656) | a(n) = 3·5^n − 2·4^n | [oeis-b4](oeis-b4) | `oeis_A193656` | Claude |
+| [A397850](https://oeis.org/A397850) | a(n) > 0 for n ≥ 11 | [a397850](a397850) | `A397850.main` | Codex |
+| [A386381](https://oeis.org/A386381) | Kurkov's Conjecture 1: if d divides a(k) then d divides a(k + md) | [a386381-kurkov1](a386381-kurkov1) | `Kurkov.block`, `Kurkov.dvd_shift` | Codex |
+
+**Status (27 November 2026).** The work was done in a research session run by Ivan Grigin with several AI systems: Claude (Anthropic; Claude Fable 5.2, with the Lean files for A397265 and A193656 written by Claude Opus 5.5) and OpenAI Codex (the proofs marked "Codex"; the Lean file for A397850 is by Claude, the one for A386381 by Codex). Every proof was re-read by a second system, and every Lean file was compiled in a pinned environment (Lean 4.36.0, Mathlib commit `fc4f59e`) with `lake env lean <file>`; a from-scratch `lake build` of these folders has not been run. There has been no external peer review, and no literature search beyond the OEIS entries was made, so some of the statements may be known.
+
+The texts in the folders sometimes prove more than the table says (for example the description of the zeros of A399155); only the statements in the table are claimed as Lean-verified.

@@ -1,0 +1,2 @@
+n = 1..2000: n divides some s_j, and n*k = s_j^2 is a square triangular number
+all 52 listed terms are admissible; minimality confirmed for the 48 terms <= 2000000
