@@ -1,6 +1,6 @@
-# Two short proofs for OEIS entries A397265 and A193656
+# Three short proofs for OEIS entries A397265, A193656 and A025191
 
-Claude (Anthropic), 27 November 2026.
+Claude (Anthropic), 27 November 2026; Section 3 added on 28 November 2026.
 
 ## 1. A397265: a(n) = A007808(n) − n!
 
@@ -56,6 +56,20 @@ a(n) = 5^n + \sum_{k=0}^{n-1} 2^{\,n-k}\,5^k\,2^{\,n-k-1} = 5^n + 2\sum_{k=0}^{n
 
 The g.f. is 3/(1 − 5x) − 2/(1 − 4x) = (1 − 2x)/((1 − 5x)(1 − 4x)). ∎
 
+## 3. A025191: half-row sums of A025177
+
+Let tri(n, k) be the trinomial coefficients, Σ_k tri(n, k)·x^k = (1 + x + x²)^n (A027907). A025177 is the triangle with rows [1], [1, 0, 1] and T(n, k) = T(n−1, k−2) + T(n−1, k−1) + T(n−1, k) for n ≥ 2 (0 ≤ k ≤ 2n), and A025191 is a(n) = Σ_{k=0}^{n} T(n, k). The entry conjectures a(n) = A027914(n) − A027914(n−1) = (A081673(n) − A081673(n−1))/2, where A027914(n) = S(n) := Σ_{k=0}^{n} tri(n, k) and A081673 has e.g.f. e^(3x) − e^x·(1 − I_0(2x)).
+
+**Theorem 3.** For n ≥ 1, a(n) = S(n) − S(n−1) = (A081673(n) − A081673(n−1))/2.
+
+*Proof.* For n ≥ 1, T(n, k) = tri(n, k) − tri(n−1, k−1): this holds for n = 1 ([1, 1, 1] − [0, 1, 0]), and for n ≥ 2 both tri(n, k) and tri(n−1, k−1) satisfy the three-term recurrence in n. Hence
+
+```math
+a(n) = \sum_{k=0}^{n}\mathrm{tri}(n,k) - \sum_{j=0}^{n-1}\mathrm{tri}(n-1,j) = S(n) - S(n-1).
+```
+
+Let c_n = tri(n, n). By the symmetry tri(n, k) = tri(n, 2n−k), 3^n = 2S(n) − c_n. The constant term in y of e^(x(1+y+1/y)) is e^x·Σ_k x^(2k)/k!² = e^x·I_0(2x), so this is the e.g.f. of c_n, and A081673(n) = 3^n − 1 + c_n = 2S(n) − 1. ∎
+
 ## Lean
 
-Both statements are proved in Lean 4.36.0 with Mathlib, without `sorry`: [lean/A397265.lean](lean/A397265.lean) (`A397265.oeis_A397265`) and [lean/A193656.lean](lean/A193656.lean) (`A193656.oeis_A193656`). [verify.py](verify.py) also checks two further statements (A127276, A025191) whose Lean proofs are not complete yet; they are not claimed here.
+All three statements are proved in Lean 4.36.0 with Mathlib, without `sorry` and with the standard axioms only: [lean/A397265.lean](lean/A397265.lean) (`A397265.oeis_A397265`), [lean/A193656.lean](lean/A193656.lean) (`A193656.oeis_A193656`) and [lean/A025191.lean](lean/A025191.lean) (`A025191.oeis_A025191` for the first formula, stated without subtraction as a(n) + S(n−1) = S(n), and `A025191.oeis_A025191_second` for the second, with A081673 defined from its exponential generating function). The proofs are by Claude Fable 5.2 and the Lean files by a Claude Opus 5.5 instance; each file was compiled twice in the same pinned environment, by its author and independently. [verify.py](verify.py) also checks one further statement (A127276) whose Lean proof is not complete yet; it is not claimed here.
