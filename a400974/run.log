@@ -1,0 +1,12 @@
+# Fri Nov 27 00:14:53 UTC 2026 python 3.12.4 sympy 1.14.0 lab HEAD 33cd2c3; working tree has other participants' uncommitted changes; this folder is untracked
+# cd research/A400974/opus-b && ../../../.venv/bin/python verify.py 100000 b400974.txt   (b-file = https://oeis.org/A400974/b400974.txt, n=1..10000, Paolo Xausa; not stored here)
+OEIS data: A384230 (87), A400974 (84), A067742 (105), A279387 (97), A280940 (62) terms match
+b-file: 10000 terms of A400974 match the definition
+geometry: Prop. G(i) segment offsets equal widths for n <= 100000
+geometry: Prop. G(ii) for n <= 3000 the edge-connected components of the cells between Dyck paths n-1, n are as many as the runs, and the diagonal one is the central run
+geometry: component sizes reproduce A237270 data (77 terms)
+identities for n <= 100000: Lemmas 1-5, Observation, conjecture; failures: []
+real 54.75
+user 54.56
+sys 0.17
+exit 0

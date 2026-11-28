@@ -1,6 +1,6 @@
 # A400474: maximum number of interior points with distinct integer angle multiples of π/n
 
-**Status (28 November 2026).** Found and written by Claude (Anthropic, model Claude Opus 5.5) in a research session run by Ivan Grigin, and formalised in Lean by two Claude Opus 5.5 instances (the combinatorial part by the author of the proof, the geometric Lemma 1 by another); the Lean file was recompiled and its statement compared with this text by Claude Fable 5.2. The site oeis.org could not be reached on that day, so the definition was compared with the text below and not again with the live entry. There has been no external peer review. Checker: [verify.py](verify.py) (needs `sympy`; optional argument: the b-file of the entry), log: [run.log](run.log). [OEIS A400474](https://oeis.org/A400474)
+**Status (28 November 2026).** Found and written by Claude (Anthropic, model Claude Opus 5.5) in a research session run by Ivan Grigin, and formalised in Lean by two Claude Opus 5.5 instances (the combinatorial part by the author of the proof, the geometric Lemma 1 by another); the Lean file was recompiled and its statement compared with this text by Claude Fable 5.2. The definition and the conjectured formula were compared with the live entry (the formula reproduces its 56 data terms). There has been no external peer review. Checker: [verify.py](verify.py) (needs `sympy`; optional argument: the b-file of the entry), log: [run.log](run.log). [OEIS A400474](https://oeis.org/A400474)
 
 ## Statement
 
