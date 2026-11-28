@@ -3,12 +3,11 @@ from fractions import Fraction
 from math import comb, factorial, prod
 from pathlib import Path
 import platform
-import subprocess
 
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
-BFILE = ROOT / "research/OEIS-B3/fav-5.2/b386381.txt"
+# The b-file of A386381: download https://oeis.org/A386381/b386381.txt into this folder.
+BFILE = HERE / "b386381.txt"
 PERIOD = (1, 2, 8, 7, 9, 10, 12, 7, 9, 2, 8, 7, 9, 10, 12, 15)
 
 
@@ -37,7 +36,7 @@ def coefficient(h, r, tangent):
 def verify_certificate():
     tangent = tangent_coefficients(4)
     printed_rows = []
-    for line in (HERE / "PROOF.md").read_text().splitlines():
+    for line in (HERE / "README.md").read_text().splitlines():
         if line.startswith("|") and line[1:2].isdigit():
             printed_rows.append(tuple(map(int, line.strip("|").split("|"))))
     assert len(printed_rows) == 16
@@ -95,8 +94,7 @@ def v2(positive):
 def main():
     if not __debug__:
         raise RuntimeError("Checks require Python without -O")
-    head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    print(f"Python {platform.python_version()}; git HEAD {head}; standard library only.")
+    print(f"Python {platform.python_version()}; standard library only.")
     verify_certificate()
 
     values = diagonal(1024)

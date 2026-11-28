@@ -138,6 +138,10 @@ Here $\mathbf1$ is the constant vector of the required length. For $0\le k\le m$
 
 At $i=m$, choosing the underlying $k$-set and then its alternating order gives $\binom mk E_k$, including $k=0$. Unrolling the row recurrence, the term with $k$ operators has scalar factor $m!/(m-k)!$ and seed $A(m-k+1)=b_{m-k}$; for $k=m$ the seed is $q_0=(1)$. Hence $A(m+2)=\sum_{k=0}^m\binom mk^2 k! E_k b_{m-k}$, as used in §1. The standard alternating-permutation exponential generating function is $\sec x+\tan x$. [A000111](https://oeis.org/A000111)
 
+## Checks
+
+[verify.py](verify.py) (log of the original run: [run.log](run.log)) checks the certificate table of Section 3 as printed in this file, the convolution against the diagonal of A386363 and against the b-file of A386381, the recurrence, and the valuation for n up to 1024, in exact arithmetic. It reads the b-file of the entry: download `b386381.txt` from https://oeis.org/A386381/b386381.txt into this folder, then run `python3 verify.py`. The script published here differs from the one that produced the log only in the paths of the two input files.
+
 ## Lean
 
 The theorem is proved in full in Lean 4.36.0 with Mathlib (commit `fc4f59e`), in [lean/A402435.lean](lean/A402435.lean), without `sorry` and with the standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). The definitions follow the entries:
