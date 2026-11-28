@@ -1,0 +1,6 @@
+Python 3.12.4; git HEAD 33cd2c38ba37bd78ec78f7143933b9cf85660c03; standard library only.
+Certificate: all 16 printed rows, coefficients and cyclic transitions verified.
+Exact convolution = A386363 diagonal = local OEIS b-file for n=0..264.
+Untruncated rational recurrence (2): all 65 transitions h=0..64 verified.
+Exact A386363 diagonal: valuation and weaker bound for n=0..1024;
+all W residues for h=0..511 and the mod-4 sign for even m=0..1022.

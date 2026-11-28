@@ -29,4 +29,11 @@ Thus every divisor of $a(k)$ has the asserted property. At $k=0$ its only diviso
 
 ## Lean
 
-[lean/Kurkov1.lean](lean/Kurkov1.lean) proves the block law `Kurkov.block` (b(d+n) ≡ b(d)·b(n) mod d, for an arbitrary integer sequence in place of the zigzag numbers) and the divisibility statement `Kurkov.dvd_shift`. No `sorry`, standard axioms only. The second conjecture of the entry (on the zigzag numbers) is not included here: its Lean proof is not written yet.
+[lean/Kurkov1Primary.lean](lean/Kurkov1Primary.lean) (added on 28 November 2026) proves the conjecture for the primary definition of A386381, the main diagonal of the triangle A386363, with E = A000111 defined as n!·[xⁿ](sec x + tan x):
+
+```lean
+theorem kurkov1 (d k m : ℕ) (h : d ∣ A386381 k) : d ∣ A386381 (m * d + k)
+theorem kurkov1_particular (k m : ℕ) : A386381 k ∣ A386381 (m * A386381 k + k)
+```
+
+The file contains [lean/Kurkov1.lean](lean/Kurkov1.lean) (the block law `Kurkov.block`, b(d+n) ≡ b(d)·b(n) mod d, and `Kurkov.dvd_shift`, for the convolution with an arbitrary integer sequence in place of the zigzag numbers), then the bridge from the triangle to Luschny's convolution (`luschny`, `diag_eq_conv`, by a Claude Opus 5.5 instance), then the two theorems above. No `sorry`, standard axioms only; compiled twice in the same pinned environment, by its author and independently. The second conjecture of the entry (on the zigzag numbers) is not included here: its Lean proof is not written yet.
