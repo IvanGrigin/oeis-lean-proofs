@@ -1,0 +1,12 @@
+name = "a401899"
+defaultTargets = ["A401899lib"]
+
+# Mathlib pinned to the commit the file was checked against (release v4.36.0).
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "A401899lib"
+roots = ["A401899"]
