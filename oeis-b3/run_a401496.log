@@ -1,0 +1,12 @@
+n =  1: 1 Riordan graphs, 1 with a Riordan complement
+n =  2: 2 Riordan graphs, 2 with a Riordan complement
+n =  3: 6 Riordan graphs, 4 with a Riordan complement
+n =  4: 22 Riordan graphs, 12 with a Riordan complement
+n =  5: 86 Riordan graphs, 28 with a Riordan complement
+n =  6: 342 Riordan graphs, 92 with a Riordan complement
+n =  7: 1366 Riordan graphs, 220 with a Riordan complement
+n =  8: 5462 Riordan graphs, 732 with a Riordan complement
+n =  9: 21846 Riordan graphs, 1756 with a Riordan complement
+n = 10: 87382 Riordan graphs, 5852 with a Riordan complement
+n = 11: 349526 Riordan graphs, 14044 with a Riordan complement
+formula = all 14 OEIS terms; recurrence, differences, closed forms and g.f. agree for n < 40

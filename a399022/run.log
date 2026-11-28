@@ -1,0 +1,12 @@
+33cd2c38ba37bd78ec78f7143933b9cf85660c03
+cmd: .venv/bin/python research/A399022/opus-a/verify.py (from lab root)
+python 3.12.4
+A341258: concatenated words agree with the 86 data terms
+A344953 by definition agrees with its 61 data terms
+Lemma A: ending-in-1 positions = union of Fibonacci blocks, and A344953(n) = n+F(j+1)-1, for words up to 30000 (12290 terms)
+floor inequalities (i)-(iv) of Lemma A hold exactly for k < 100 (proved for all k in PROOF.md)
+b-file rows n = 0..140 = first occurrences in the Fibonacci word (brute force); each row has n+1 entries
+Lemma B: L(e) = g(e) for e < 3000
+rows = {e-n+1 : e >= n-1, g(e) < n} and T(n,n)+n = A344953(n) = n+F(j+1)-1 for 1 <= n <= 140
+ALL CHECKS PASSED
+.venv/bin/python research/$id/opus-a/verify.py  2.63s user 0.02s system 99% cpu 2.655 total

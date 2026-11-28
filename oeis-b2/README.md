@@ -103,9 +103,9 @@ The three statements recorded in the entries are checked in Lean 4 (Lean 4.36.0,
 
 - `lean/A402341.lean`: Theorem 1 for every m (`central_valuation`, with m = r + 1) and the case of the entry (`oeis_A402341`). The statement is that 2^s(M) divides the coefficient and 2^(s(M)+1) does not. The formal proof follows Steps 3 to 5 but avoids Laurent polynomials: with w = x/(1+x)², one has 1 + x^(2^k) = (1+x)^(2^k) ℓ_k(w), so the power of 1 + x + ⋯ + x^(q−1) equals the sum of e_j x^j (1+x)^(2(M−j)) as a polynomial identity, checked in the field of fractions. Kummer's theorem for C(2k,k) and the subadditivity of the digit sum are derived in the file from Legendre's formula.
 - `lean/A401159.lean`: Theorem 2 for binary matrices `Fin n → Fin m → Bool`. `T_two` and `T_three` give T(n,2) = c² and T(n,3) + n⁴ = c³ + C(n,2) with c = 1 + n + C(n,2); `T_two_poly` and `T_three_poly` give 4T(n,2) = (n² + n + 2)² and 8T(n,3) = n⁶ + 3n⁵ + n⁴ + 13n³ + 22n² + 8n + 8. The formal proof counts triples of columns by double counting the pairs (triple, common row), which replaces the inclusion and exclusion above.
-- `lean/A399155.lean`: part 1 of Theorem 3 in the form `stepsL n ≤ stepsS n` for n ≥ 2 (`nonneg`), together with the closed formula for f.
+- `lean/A399155.lean` (extended on 28 November 2026 by a Claude Opus 5.5 instance): part 1 of Theorem 3, `stepsL n ≤ stepsS n` for n ≥ 2 (`nonneg`) with equality exactly when n is prime or n = 4 (`zeros`); part 2, 5g(n) ≤ 2n + 2 (`bound`) with the lower bounds n + 6 ≤ 10a(n) + 5p (`a_lower`, p the smallest prime factor) and n ≤ 10a(n) + 4 for even n (`even_bound`); and the finiteness in part 3: a(n) = k ≥ 1 forces n ≤ 60k + 25 (`level_bound`), so every positive value is attained only finitely often (`finite_level`).
 
-Not formalised: the description of the zeros and parts 2 and 3 of Theorem 3. The files were checked with `lake env lean` in a project with the full Mathlib cache; the outputs are in `lean/*.check.log`.
+Not formalised: the forms of the bounds with √n and the explicit list of the n with a(n) = k for k ≤ 10 in part 3 (a finite computation). The files were checked with `lake env lean` in a project with the full Mathlib cache; the outputs are in `lean/*.check.log`.
 
 ## Verification
 
