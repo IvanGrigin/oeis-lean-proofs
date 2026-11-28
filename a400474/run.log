@@ -1,0 +1,11 @@
+# Fri Nov 27 00:25:45 UTC 2026 python 3.12.4 sympy 1.14.0 lab HEAD 33cd2c3; working tree has other participants' uncommitted changes; this folder is untracked
+# cd research/A400474/opus-b && ../../../.venv/bin/python verify.py b400474.txt   (b-file = https://oeis.org/A400474/b400474.txt, n=3..1000, Karan Sharma; not stored here)
+Lemmas 2-3: N(p,q,r) = T(n) - E(p) - E(q) - E(r) for all feasible floors, n <= 40; g formula n <= 200
+brute force over all feasible floor triples = closed form = conjecture, 3 <= n <= 60
+minimum over p+q+r=n-2 attained by balanced floors, 3 <= n <= 400
+closed form == (n^2-4n+c)/3 as polynomials in j for n = 12j+i, i = 0..11
+b-file: 998 terms match
+real 319.65
+user 318.37
+sys 0.84
+exit 0
