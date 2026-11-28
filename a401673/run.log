@@ -1,0 +1,9 @@
+33cd2c38ba37bd78ec78f7143933b9cf85660c03
+cmd: .venv/bin/python research/A401673/opus-a/verify.py (from lab root)
+python 3.12.4
+b-file rows 0..3 agree with the %e triangle
+own transfer matrix == b-file rows for n <= 5 (odd coefficients vanish)
+lemmas (unique diagonal matching, Delannoy counts black/white, n^2(n+1) sum) OK for n <= 6
+b-file: T(n,n^2)=1 for n<=10, T(n,n^2-1)=n^2(n+1) for 1<=n<=10
+ALL CHECKS PASSED
+.venv/bin/python research/A401673/opus-a/verify.py  4.19s user 0.01s system 99% cpu 4.203 total
