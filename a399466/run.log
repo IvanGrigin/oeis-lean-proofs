@@ -1,0 +1,12 @@
+33cd2c38ba37bd78ec78f7143933b9cf85660c03
+cmd: .venv/bin/python research/A399466/opus-a/verify.py (from lab root)
+python 3.12.4
+b-file split into rows n = 0..81 by p(n) (recurrence of A005942); 10201 of 10201 terms used
+rows n = 0..81 = first occurrences in Thue-Morse (brute force), so p(n) = row length there
+explicit earlier occurrences (five pieces) verified for h = 2..256
+L(e) = g(e) for e < 4096
+counting identity sum_{v<n} mult(v) - (n-1) = p(n), and p(n+1)-p(n) in {4,2} pattern, for 3 <= n <= 4096
+A004759(k) = k + 6*2^floor(log2 k) agrees with its definition (binary expansion starts 111) for k <= 4096
+rows = {e-n+1 : g(e) < n} and T(n,p(n))+n-1 = A004759(n-2) for 3 <= n <= 81 (b-file); max formula from g for 3 <= n <= 4096
+ALL CHECKS PASSED
+.venv/bin/python research/$id/opus-a/verify.py  37.69s user 0.13s system 99% cpu 37.899 total
