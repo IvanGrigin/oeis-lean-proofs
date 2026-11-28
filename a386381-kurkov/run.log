@@ -1,0 +1,8 @@
+Base 33cd2c38ba37bd78ec78f7143933b9cf85660c03
+Python 3.12.4 | standard library | deterministic exact arithmetic
+Command from lab root: .venv/bin/python research/A386381/codex/verify.py
+All positive shifts with both indices in 0..600, divisors up to 250
+Conjectures 1 and 2, nonvacuous triples tested: 454062 107125
+One-block multiplicative congruences tested: 118625
+Excluded d=2: E(3) = 2 and E(4) = 5
+PASS
