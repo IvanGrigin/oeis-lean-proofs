@@ -1,0 +1,16 @@
+# Fri Nov 27 00:51:11 UTC 2026 python 3.12.4 numpy 2.3.4 lab HEAD 33cd2c3; working tree has other participants' uncommitted changes; this folder is untracked
+# cd research/A400369/opus-b && ../../../.venv/bin/python verify.py
+exhaustive: graph classes on 1..7 vertices = 1,2,4,11,34,156,1044; triangle counts on <= 8 vertices computed
+data: a(n) confirmed exactly for 44 terms with a(n) <= 8; the other 48 terms are >= 9 as listed
+data: for every n <= 92 with a(n) >= 9 an explicit graph on a(n) vertices with n triangles was found (so terms equal to 9 are exact; terms equal to 10 are exact only if no 9-vertex graph works, not checked)
+data: a(k) <= a(n)+1 for all k < n <= 92: True
+family K_a + 2 vertices covers [0, C(a,2)) for 3 <= a <= 400 except {9: [32], 10: [44], 11: [52], 15: [103], 19: [161], 21: [203]}
+exceptions: explicit graphs on a+2 vertices with C(a,3)+r triangles verified
+family: triangle count C(a,3)+C(b,2)+C(c,2)+t verified on explicit graphs for a <= 24
+proof construction (Steps A, B) covers [0, C(a,2)) for 60 <= a <= 1200
+Step B inequality 4(u-a)+1 <= (floor((2a-u)/3)-1)^2 holds for all u used, 60 <= a <= 20000
+real 302.33
+user 299.17
+sys 2.60
+exit 0
+# data: 25 terms equal 9 (exact by the checks above), 23 terms equal 10 (upper bound + >= 9 only)
