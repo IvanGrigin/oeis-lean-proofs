@@ -1,0 +1,7 @@
+Sun Nov 29 04:33:04 CET 2026
+A394431: definition = data (71 terms); a(n) = ceiling((n+1)/2) for 8 < n < 2500
+A394694: a(n) + A033831(n-1) = d(n-1) and occurrences of n in A209297 = A033831(n-1) for 2 <= n < 500 (A033831: 105 data terms, A209297: 69)
+A387098: definition = data for rows n <= 9 (18 terms); T(n,k) = 0 for the 20 pairs n < 4k, k <= 3
+A391566/A391346: definitions = data (65, 71 terms); A391566(n) = 5*A391346(n) for all 318 members below 6000
+ALL OK
+python3 check5.py $S  1.90s user 0.02s system 99% cpu 1.941 total

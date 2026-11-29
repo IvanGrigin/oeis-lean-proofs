@@ -9,7 +9,7 @@
 | [A394694](https://oeis.org/A394694) | a(n) = d(n−1)/2 + e(n) for n ≥ 2, with e(n) = 1/2 if n−1 is a square, 1 if n−1 is pronic, 0 otherwise | `A394694.conj` |
 | [A395426](https://oeis.org/A395426) | T(n,k) = 2^(nk) − 2^(n(k−1)) − 2^((n−1)k) + 2^((n−1)(k−1)) + 1 | `A395426.T_formula` |
 
-Not proved: the second conjecture in the comments of A394694 (a(n) + A033831(n−1) = A000005(n−1)), which involves the triangle A209297 and is not addressed here.
+The second conjecture in the comments of A394694 (a(n) + A033831(n−1) = A000005(n−1)) is not part of this folder; it was proved later the same day and is in [../oeis-b9](../oeis-b9).
 
 ---
 
@@ -33,7 +33,7 @@ Not proved: the second conjecture in the comments of A394694 (a(n) + A033831(n�
 
 **Lean.** `lean/A394694.lean`, theorem `conj` (n ≥ 2), stated without fractions: `2 * a n = (n − 1).divisors.card + (1 if n − 1 is a square) + 2·(1 if n − 1 is pronic)`. The triangle is the one of A081493, with 1 ≤ j ≤ i.
 
-**Not proved.** The comments of the entry contain a second conjecture, a(n) + A033831(n−1) = A000005(n−1), where A033831(n−1) is described there as the number of occurrences of n in A209297. It is not addressed here.
+**Second conjecture.** The comments of the entry contain a second conjecture, a(n) + A033831(n−1) = A000005(n−1), where A033831(n−1) is described there as the number of occurrences of n in A209297. Both statements are proved in [../oeis-b9](../oeis-b9) (file `A394694b.lean`).
 
 ---
 
