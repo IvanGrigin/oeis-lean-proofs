@@ -1,0 +1,8 @@
+Sun Nov 29 06:50:26 CET 2026
+A378575: functional equation = data (21 terms); a(n) = 1 (mod 4) for 1 <= n <= 34
+A378576: functional equation = data (21 terms); a(n) = 1 (mod 5) for 1 <= n <= 34
+A374570: functional equation = data (28 terms); odd iff n = 2^k + 1 for 2 <= n < 34
+A373312: functional equation = data (24 terms); odd iff n = 2^k - 1 for 1 <= n < 34
+A381737: definition = data (26 terms, k < 1450) = the conjectured formula
+ALL OK
+python3 check9.py $S  0.86s user 0.02s system 97% cpu 0.896 total

@@ -62,7 +62,7 @@ Not proved: the third conjecture of A373308 (the exact zeros); the conjecture of
 - Strong induction finishes the proof.
 
 **Lean.** `lean/A374571.lean`.
-- The sequence is defined by the recursion of the entry; `gf_eq` proves that its generating function satisfies the defining equation A(x) = A(x²) − x·A(x²)² in ℤ⟦X⟧. (With a(0) = 1 this equation determines all coefficients, so this is the sequence of the entry; the uniqueness statement itself is not formalised.)
+- The sequence is defined by the recursion of the entry; `gf_eq` proves that its generating function satisfies the defining equation A(x) = A(x²) − x·A(x²)² in ℤ⟦X⟧. (With a(0) = 1 this equation determines all coefficients, so this is the sequence of the entry; the uniqueness statement was formalised later the same day, see `A374571.uniq` in [../oeis-b13](../oeis-b13).)
 - `oeis_A374571_parity`: `Odd (a n) ↔ fibb n` for n > 0, where `fibb n` says that no two consecutive binary digits of n are both 1.
 
 **Not proved.** The further conjectures of the entry (the positions where a(n) takes the values 0, 1, 2, 5, …).

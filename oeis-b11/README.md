@@ -45,7 +45,7 @@ Not proved: the other two conjectures of A373226 (the growth O(n^log₃5) and a(
 - *Integrality* (induction): modulo 3, Q_n³ ≡ Q_n(x³) by Frobenius, so 2[x^n]Q_n³ + [3∣n]a(n/3) ≡ 3[3∣n]a(n/3) ≡ 0.
 - *Parity*: modulo 2 the relation becomes a(n) ≡ [n=1] + [n=2] + [3∣n]·a(n/3). If 3 does not divide n, a(n) is odd exactly for n = 1, 2. If n = 3m, then a(n) ≡ a(m), and 3m is in A038754 exactly when m is. Induction finishes the proof.
 
-**Lean.** `lean/A375439.lean`. The integer sequence `b` is defined by the coefficient recursion; `three_dvd` proves the exact divisibility by 3 through Frobenius on (ZMod 3)[X]; `gf_eq` proves the defining equation A = X + X² + (1/3)·(2A³ + A(X³)) in ℚ⟦X⟧ for A = Σ b(n)Xⁿ; `oeis_A375439_parity` is the conjecture. (With a(0) = 0 the equation determines every coefficient, so `b` is the sequence of the entry; this uniqueness statement itself is not formalised.)
+**Lean.** `lean/A375439.lean`. The integer sequence `b` is defined by the coefficient recursion; `three_dvd` proves the exact divisibility by 3 through Frobenius on (ZMod 3)[X]; `gf_eq` proves the defining equation A = X + X² + (1/3)·(2A³ + A(X³)) in ℚ⟦X⟧ for A = Σ b(n)Xⁿ; `oeis_A375439_parity` is the conjecture. (With a(0) = 0 the equation determines every coefficient, so `b` is the sequence of the entry; this uniqueness statement was formalised later the same day, see `A375439.uniq` in [../oeis-b13](../oeis-b13).)
 
 ---
 
