@@ -5,11 +5,11 @@
 | Entry | Statement proved | Lean theorem |
 |---|---|---|
 | [A398189](https://oeis.org/A398189) | Luschny's conjecture on the 2-adic valuation of the generalised Schenker sums A398187, all four stated cases | `oeis_A398189` |
-| [A399232](https://oeis.org/A399232) | rad(2n+1) = (2n+1)²/((2n+1)² − a(n)); a(n) = m(m−1) exactly when m = 2n+1 is squarefree | `oeis_A399232_rad`, `oeis_A399232_sqf` |
+| [A399232](https://oeis.org/A399232) | rad(2n+1) = (2n+1)²/((2n+1)² − a(n)); a(n) = m(m−1) exactly when m = 2n+1 is squarefree; for nonsquarefree m, a(n) is never of the form x(x−1) | `oeis_A399232_rad`, `oeis_A399232_sqf`, `oeis_A399232_pronic` |
 | [A400216](https://oeis.org/A400216), [A400217](https://oeis.org/A400217), [A400218](https://oeis.org/A400218) | the three conjectured generating functions of the coordinates of a Boerdijk–Coxeter helix | `oeis_A400216_gf`, `oeis_A400217_gf`, `oeis_A400218_gf` |
 | [A401375](https://oeis.org/A401375) | a(n) divides A244669(n) | `oeis_A401375_dvd` |
 
-Not proved: the last statement of the second comment of A399232 (for nonsquarefree m the value a(n) is never of the form x(x−1)); see Section 2.
+Update, later on 29 November 2026: the last statement of the second comment of A399232 (for nonsquarefree m the value a(n) is never of the form x(x−1)), which the first version of this folder left open, is now proved on paper and in Lean (`oeis_A399232_pronic`, through the Pell equation and Mathlib's `Pell`); see Section 2. The file `lean/A399232.lean` was replaced by the extended one; the two earlier theorems and the identity `a_eq` are unchanged.
 
 ---
 
@@ -72,16 +72,37 @@ on the Schenker sums A063170.
 Hence a = m(m − m/rad m). Then m² − a = m²/rad(m) > 0, which is (i). Also a = m(m−1) ⇔ m/rad(m) = 1 ⇔ m squarefree,
 which is (ii).
 
-**(iii) is not proved in Lean.**
-- On paper it reduces to x(x−1) = r(r−1)s², with r = rad m and s = m/r > 1 having only primes of r.
-- That is the Pell equation X² − r(r−1)(2s)² = 1, whose fundamental solution is (2r−1, 2).
-- For the solutions 2U_k one gets U_k ≡ k(−1)^{k−1} (mod p) for every p ∣ r, and U_d ∣ U_k for d ∣ k.
-- The resulting argument (k odd; each prime p ∣ k must divide r and then U_p = p, impossible; p = 3 handled by
-  U_3 = (4r−3)(4r−1)) is only sketched and **unchecked**.
-- (iii) has been checked numerically for n < 3000.
+**Proof of (iii)** (now also in Lean, `oeis_A399232_pronic`).
+Let m be non-squarefree, r = rad m, s = m/r. Then s ≥ 3 is odd, every prime of s divides r, and r is odd with r ≥ 3.
+We have a = m(m − s) = r(r−1)s². Suppose a = x(x−1).
 
-**Lean.** `lean/A399232.lean`: `oeis_A399232_rad` gives (i), `oeis_A399232_sqf` gives (ii), and `a_eq` gives the
-identity. Data check: a(1..4) = 6, 20, 42, 54.
+1. **Pell.** Then X = 2x−1, Y = 2s solve X² − D Y² = 1 with D = r(r−1).
+   - (2r−1, 2) is the fundamental solution: Y = 1 would need X² = r² − r + 1, which lies strictly between
+     (r−1)² and r²; and Y² ≥ 4 forces X ≥ 2r−1.
+   - So (X, Y) = a₁^k for some k (Mathlib `Pell.IsFundamental.eq_pow_of_nonneg`). Write Y_k for the y-part of
+     a₁^k, so Y_k = 2s.
+2. **Facts about Y**, all by induction from Y_{k+1} = tY_k + 2X_k, X_{k+1} = tX_k + 2DY_k, t = 2r−1:
+   - (a) Y_k ≡ 2k (mod 4), since r is odd;
+   - (b) Y_k ≡ −2k(−1)^k (mod p) for every p ∣ r;
+   - (c) Y_n ∣ Y_{nj};
+   - (d) 3Y_k ≡ 2(−1)^{k+1}(3k − 2r(k³ − k)) (mod 8r²), by two-step induction with Y_{k+2} = 2tY_{k+1} − Y_k;
+   - (e) Y_k > 2k for k ≥ 2.
+3. **Reduction to one prime.**
+   - From (a) and s odd, k is odd. k ≠ 1 since s ≠ 1.
+   - Let p be the least prime factor of k (odd), and write Y_p = 2U. By (c), U ∣ s.
+   - By (b), every prime q ∣ U (which divides r) satisfies q ∣ 2p, so q = p. Since U > p ≥ 3 by (e), p ∣ U and
+     p ∣ r.
+4. **p = 3.** U = 4t² − 1 = (4r−3)(4r−1). A prime factor of 4r−1 must be 3, but 3 ∣ r makes 4r−1 ≡ −1 (mod 3).
+5. **p ≥ 5.**
+   - (d) and p ∣ r give p² ∣ 6U − 6p.
+   - If p² ∣ U, then p² ∣ 6p, which is impossible.
+   - Otherwise U = p·w with p ∤ w. Every prime of w is p, so w = 1 and U = p, contradicting U > p.
+
+**Numerics for (iii).** [check_a399232_iii.py](check_a399232_iii.py) (needs `sympy`) checks the Pell parametrization and lemmas (a)–(d) for all 161 odd
+squarefree r < 400, and the statement itself for 428 pairs (r, s). The comment was also checked for n < 3000.
+
+**Lean.** `lean/A399232.lean`: `oeis_A399232_rad` gives (i), `oeis_A399232_sqf` gives (ii),
+`oeis_A399232_pronic` gives (iii), and `a_eq` gives the identity. Data check: a(1..4) = 6, 20, 42, 54.
 **Numerics.** [check_a399232.py](check_a399232.py) (n < 3000, all three comments).
 **Literature.** Elementary. The pairing r ↔ m − r is the classical one from Erdős–Moser-type power-sum arguments. The
 entry says "appears to satisfy", and I found no source stating the identity.
@@ -148,8 +169,9 @@ This holds for every such d, in particular for the largest one.
 
 ## Checks
 
-- [check.py](check.py) ([log](check.log)), written independently from the Lean definitions: the definitions of A398187, A398189, A399232, A400216–A400218 (the helix built by reflections), A401375 and A244669 reproduce all data terms of the entries; the four cases of Section 1 for n below 70; both statements of Section 2 for n below 400; the three generating functions on all data terms; the divisibility of Section 4 for n below 1500. It reads the JSON of the eight entries: save `https://oeis.org/search?q=id:A398189&fmt=json` as `A398189.json`, and likewise for A398187, A399232, A400216, A400217, A400218, A401375 and A244669, into one folder, and run `python3 check.py < folder>`.
-- [a398189.py](a398189.py), [check_a399232.py](check_a399232.py) (needs `sympy`), [helix24.py](helix24.py): the author's checks, run with standard Python 3.
+- [check.py](check.py) ([log](check.log)), written independently from the Lean definitions: the definitions of A398187, A398189, A399232, A400216–A400218 (the helix built by reflections), A401375 and A244669 reproduce all data terms of the entries; the four cases of Section 1 for n below 70; statements (i) and (ii) of Section 2 for n below 400; the three generating functions on all data terms; the divisibility of Section 4 for n below 1500. It reads the JSON of the eight entries: save `https://oeis.org/search?q=id:A398189&fmt=json` as `A398189.json`, and likewise for A398187, A399232, A400216, A400217, A400218, A401375 and A244669, into one folder, and run `python3 check.py < folder>`.
+- Statement (iii) of Section 2 is checked independently for the 226 nonsquarefree values 2n+1 with n below 1200 in [../oeis-b6/check2.py](../oeis-b6/check2.py).
+- [a398189.py](a398189.py), [check_a399232.py](check_a399232.py) and [check_a399232_iii.py](check_a399232_iii.py) (both need `sympy`), [helix24.py](helix24.py): the author's checks, run with standard Python 3.
 
 ## Lean
 

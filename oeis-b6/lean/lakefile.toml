@@ -1,0 +1,12 @@
+name = "oeisb6"
+defaultTargets = ["OeisB6"]
+
+# Mathlib pinned to the commit the files were checked against (release v4.36.0).
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "OeisB6"
+roots = ["A401709", "A400194", "A395896", "A385302", "ColoredPartitions"]

@@ -1,0 +1,9 @@
+Sun Nov 29 02:43:24 CET 2026
+A401709/A306682: definition = data (99, 83 terms); divisibility for n < 1500
+A399232: definition = data (49 terms); (iii) for the 226 non-squarefree 2n+1 with n < 1200
+A400194/A400195: definition = data (100, 105 terms); identity for n < 1500
+A395896: definition = data (first 32 terms); zero at even n
+A385302: definition = data (13 terms); product formula for n < 40
+A392002, A389343, A390208, A390217, A387957: definition = data and the five identities for n <= 11
+ALL OK
+python3 check2.py $S  2.54s user 0.06s system 99% cpu 2.625 total
