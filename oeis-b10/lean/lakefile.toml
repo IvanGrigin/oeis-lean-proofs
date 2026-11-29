@@ -1,0 +1,12 @@
+name = "oeisb10"
+defaultTargets = ["OeisB10"]
+
+# Mathlib pinned to the commit the files were checked against (release v4.36.0).
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "OeisB10"
+roots = ["A373308", "A373016", "A374571", "A394666", "A385590", "A395088", "A390871", "A372706"]

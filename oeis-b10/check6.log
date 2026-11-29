@@ -1,0 +1,11 @@
+Sun Nov 29 05:13:32 CET 2026
+A373308: definition = data (64 terms); both congruences for n < 1200
+A373016: definition = data (72 terms); fixed points below 400000 are [3, 48, 675, 9408, 131043] = positive terms of A007654
+A374571: recursion = functional equation = data (81 terms); odd iff Fibbinary for 0 < n < 2400
+A394666: definition = data (100 terms); the conjecture for 2 <= n < 3000; a(1) = 0 (the statement fails at n = 1)
+A385590: definition = data (83 terms); alternating sum for n < 300
+A395088: definition = data (87 terms); c(1) = 1 and c(n) = 3 - 2a(n-2) for the first 174762 runs
+A390871: definition = data (53 of 53 terms, k <= 2344); 4 | k for k >= 4
+A372706: definitions = data (92, 84 terms); a(n) = mu(n) * A112399(n) for n <= 400
+ALL OK
+python3 check6.py $S  0.47s user 0.02s system 96% cpu 0.508 total
