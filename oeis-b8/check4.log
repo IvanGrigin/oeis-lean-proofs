@@ -1,0 +1,6 @@
+Sun Nov 29 04:05:39 CET 2026
+A395754/A395721: definition = data (87, 69 terms); empty set for odd m
+A394694: definition = data (105 terms); 2a(n) = d(n-1) + [square] + 2[pronic] for 2 <= n < 4000
+A395426: formula = all 26 data terms; brute force = formula for the 15 grids with n, k <= 4, nk <= 12
+ALL OK
+python3 check4.py $S  0.73s user 0.01s system 98% cpu 0.747 total
