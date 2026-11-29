@@ -1,0 +1,8 @@
+Sun Nov 29 05:49:49 CET 2026
+A373226: program of the entry = data (50 terms) = digit rule; a(3n) = 5a(n) for n <= 80
+A380056: definition = data (22 terms); a(n) = 1 (mod 4) for 1 <= n <= 140
+A375439: functional equation = data (34 terms); integral, and odd iff n = 3^k or 2*3^k, for n <= 260
+A370261: definitions = data (20, 17 terms); the square root is an integer for n < 400
+A371898: definition = data (45 terms); alternating row sums = A000166 for n <= 160
+ALL OK
+python3 check7.py $S  0.21s user 0.01s system 75% cpu 0.290 total
