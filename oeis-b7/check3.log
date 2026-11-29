@@ -1,0 +1,7 @@
+Sun Nov 29 03:36:30 CET 2026
+A401248/A401249: definitions = data (102, 105 terms; triangles A384222, A384225: 107, 107 terms); first sublist is a shortest one for n < 4000
+A386969: definition = data (73 terms); the three formulas and the g.f. for n < 3000
+A386705: definition = data for n <= 10 (brute force); closed form and recurrence on all 22 terms
+A386642: definition = data for n <= 7 (brute force); the conjectured formula on all 20 terms
+ALL OK
+python3 check3.py $S  1.16s user 0.01s system 99% cpu 1.182 total
