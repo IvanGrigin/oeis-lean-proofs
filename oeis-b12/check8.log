@@ -1,0 +1,6 @@
+Sun Nov 29 06:15:25 CET 2026
+A377100: functional equation = data (32 terms); a(n) = 1 (mod 3) for 1 <= n <= 330
+A382437: recurrence = data (8 terms) = the conjectured sum for n <= 10; sum = 2 T_M(2) - 2 for M < 400
+A381005-A381007: formulas = data (19, 18, 18 terms); Pythagorean and primitive for n < 3000
+ALL OK
+python3 check8.py $S  0.73s user 0.02s system 97% cpu 0.766 total
